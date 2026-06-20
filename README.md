@@ -1,12 +1,39 @@
-# React + Vite
+# JSON Suite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A static SvelteKit JSON editor suite for browser-first editing, validation, repair, comparison, querying, and CSV conversion.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- SvelteKit static
+- `svelte-jsoneditor`
+- `Ajv`
+- `jsonrepair`
+- `JSONPath-Plus`
+- `Papa Parse`
 
-## Expanding the ESLint configuration
+## Routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `/` landing page
+- `/editor` primary workspace
+- `/format` pretty-print and compact JSON
+- `/validate` JSON Schema validation
+- `/repair` malformed JSON repair
+- `/compare` JSON diff view
+- `/query` JSONPath query playground
+- `/csv-to-json`
+- `/json-to-csv`
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+The production build is static and ready for Netlify.
