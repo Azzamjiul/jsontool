@@ -21,12 +21,12 @@
 
 <div class="page page--full">
   <section class="stack">
-    <header class="cluster-between" style="gap: var(--space-4); flex-wrap: wrap">
+    <header class="cluster-between gap-4">
       <div class="stack-sm">
         {#if eyebrow}
           <p class="eyebrow">{eyebrow}</p>
         {/if}
-        <h1 style="font-size: var(--text-3xl); margin-top: var(--space-2)">{title}</h1>
+        <h1 class="text-3xl mt-2">{title}</h1>
         {#if description}
           <p class="lede">{description}</p>
         {/if}

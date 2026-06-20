@@ -51,7 +51,7 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-preview">
         <div class="hero-preview-head">
-          <span class="chip chip-accent">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent/10 border border-accent/30 text-accent-strong text-xs font-medium">
             <Icon name="sparkle" size={12} />
             format
           </span>
@@ -84,13 +84,13 @@
   </section>
 
   <!-- Tools grid -->
-  <section id="tools" class="stack-lg" style="margin-top: var(--space-12); scroll-margin-top: 80px">
+  <section id="tools" class="stack-lg mt-12" style="scroll-margin-top: 80px">
     <div class="cluster-between">
       <div>
         <p class="eyebrow">The toolkit</p>
-        <h2 style="font-size: var(--text-2xl); margin-top: 4px">Pick a tool</h2>
+        <h2 class="text-2xl mt-1">Pick a tool</h2>
       </div>
-      <span class="chip">{featured.length} tools</span>
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-2 border border-subtle text-secondary text-xs font-medium">{featured.length} tools</span>
     </div>
 
     <div class="tool-grid">

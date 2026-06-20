@@ -125,6 +125,15 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
+  /* text sizes → text-* (override Tailwind defaults with our design scale) */
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+
   /* radius → rounded-* */
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -272,20 +281,16 @@
 }
 
 .stack {
-  display: grid;
-  gap: var(--space-4);
+  @apply grid gap-4;
 }
-.stack-sm { gap: var(--space-2); }
-.stack-lg { gap: var(--space-6); }
+.stack-sm { @apply gap-2; }
+.stack-lg { @apply gap-6; }
 
 .cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+  @apply flex flex-wrap items-center gap-2;
 }
-.cluster-end { justify-content: flex-end; }
-.cluster-between { justify-content: space-between; }
+.cluster-end { @apply justify-end; }
+.cluster-between { @apply justify-between; }
 
 .grid-split {
   display: grid;
@@ -650,30 +655,21 @@
   color: var(--text-secondary);
 }
 
-.eyebrow {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--accent-strong);
-  margin: 0;
-}
-.lede {
-  color: var(--text-secondary);
-  font-size: var(--text-lg);
-  line-height: 1.6;
-  max-width: 64ch;
-}
-.section-label {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-tertiary);
-}
-.section-title {
-  font-size: var(--text-lg);
-  font-weight: 700;
+/* Semantic typography helpers — implemented with @apply so they read as
+ * Tailwind but stay as clean class names in markup. */
+@layer components {
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-accent-strong m-0;
+  }
+  .lede {
+    @apply text-secondary text-lg leading-relaxed max-w-[64ch];
+  }
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.1em] text-tertiary;
+  }
+  .section-title {
+    @apply text-lg font-bold;
+  }
 }
 
 /* ============================================================
@@ -839,18 +835,12 @@ select.input:focus {
 }
 
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+  @apply flex flex-wrap items-center gap-2;
 }
 
 /* Field header: label on the left with an optional control on the right. */
 .field-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  @apply flex items-center justify-between gap-3;
 }
 
 /* Collapsible per-mode usage guide. */

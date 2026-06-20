@@ -114,7 +114,7 @@
   </div>
 
   <Callout variant={status === 'valid' ? 'success' : status === 'invalid' ? 'danger' : 'default'}>
-    <div class="cluster" style="gap: var(--space-2); align-items: center">
+    <div class="cluster gap-2 items-center">
       {#if status === 'valid'}
         <Badge variant="success">Valid</Badge>
       {:else if status === 'invalid'}
